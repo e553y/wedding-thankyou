@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ti">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thank You - Misgana & Natnael</title>
+
+    <!-- Google Fonts including Noto Sans Ethiopic for Tigrinya -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Ethiopic:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --sage-green: #7da385;
+            --sage-dark: #5c7a62;
+            --gold: #c5a059;
+            --text-dark: #4a4a4a;
+            --bg-offwhite: #f9fbf9;
+            --ethiopic-font: 'Noto Serif Ethiopic', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-offwhite);
+            color: var(--text-dark);
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Language Toggle --- */
+        .lang-toggle {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1000;
+            display: flex;
+            background: white;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            padding: 8px 14px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: white;
+        }
+
+        .lang-btn:first-child {
+            border-right: 1px solid var(--gold);
+        }
+
+        .lang-btn.ti {
+            font-family: var(--ethiopic-font);
+            font-weight: 500;
+        }
+
+        /* Tigrinya-specific styles */
+        body.lang-ti {
+            font-family: var(--ethiopic-font);
+        }
+
+        body.lang-ti .message-section p,
+        body.lang-ti .day-date,
+        body.lang-ti .event-venue,
+        body.lang-ti .event-address,
+        body.lang-ti .gallery-subtitle,
+        body.lang-ti footer p {
+            font-family: var(--ethiopic-font);
+            font-style: normal;
+        }
+
+        body.lang-ti .section-title,
+        body.lang-ti .day-header,
+        body.lang-ti .event-name,
+        body.lang-ti header h2 {
+            font-family: var(--ethiopic-font);
+            font-weight: 600;
+        }
+
+        body.lang-ti .signature {
+            font-family: var(--ethiopic-font);
+            font-weight: 500;
+        }
+
+        body.lang-ti h1 {
+            font-family: var(--ethiopic-font);
+            font-weight: 600;
+            font-size: 2.2rem;
+        }
+
+        /* --- Header Section --- */
+        header {
+            padding: 50px 16px 30px;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8f4 100%);
+        }
+
+        header h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--sage-dark);
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin: 8px 0;
+            font-weight: 400;
+        }
+
+        /* --- Hero Image Container --- */
+        .hero-container {
+            padding: 0 16px 30px;
+            background: linear-gradient(180deg, #f4f8f4 0%, var(--bg-offwhite) 100%);
+        }
+
+        .hero-frame {
+            max-width: 100%;
+            margin: 0 auto;
+            border: 2px solid var(--gold);
+            padding: 5px;
+            background: white;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-placeholder {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #e8ece8 0%, #d8dcd8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hero-placeholder .placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .hero-placeholder .placeholder-text {
+            color: var(--sage-dark);
+            font-size: 1rem;
+            margin: 0;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* --- Thank You Message Section --- */
+        .message-section {
+            padding: 40px 20px;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .message-section p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-top: 24px;
+        }
+
+        /* --- Event Details Section --- */
+        .details-section {
+            padding: 40px 16px;
+            background: linear-gradient(180deg, var(--bg-offwhite) 0%, #f4f8f4 100%);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--sage-dark);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 8px auto 0;
+        }
+
+        /* Two column day layout */
+        .days-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .day-column {
+            flex: 1;
+            background: white;
+            border: 1px solid var(--gold);
+            padding: 20px 16px;
+        }
+
+        .day-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .day-date {
+            font-size: 0.85rem;
+            color: var(--sage-dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .event-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: left;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .event-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--sage-dark);
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .event-venue {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin: 0 0 4px 0;
+        }
+
+        .event-address {
+            font-size: 0.85rem;
+            color: #888;
+            margin: 0 0 6px 0;
+        }
+
+        .event-time {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin: 0;
+        }
+
+        /* --- Video Section --- */
+        .video-section {
+            padding: 40px 16px;
+            background-color: var(--sage-dark);
+        }
+
+        .video-section .section-title {
+            color: white;
+        }
+
+        .video-section .section-title::after {
+            background-color: var(--gold);
+        }
+
+        .video-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--gold);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-placeholder {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #4a5d4a 0%, #3d4d3d 100%);
+            border: 1px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .placeholder-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .placeholder-title {
+            color: white;
+            font-size: 1rem;
+            margin: 0 0 8px 0;
+            font-weight: 500;
+        }
+
+        .placeholder-text {
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin: 0;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .video-caption {
+            margin-top: 12px;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* --- Photo Gallery --- */
+        .gallery-section {
+            padding: 40px 16px;
+        }
+
+        .gallery-subtitle {
+            margin-bottom: 24px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            background-color: #eee;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8ece8 0%, #d8dcd8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .placeholder-icon-small {
+            font-size: 1.8rem;
+            opacity: 0.5;
+            margin-bottom: 8px;
+        }
+
+        .gallery-placeholder p {
+            font-size: 0.75rem;
+            color: var(--sage-dark);
+            margin: 0;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--sage-dark);
+            color: white;
+            padding: 30px 16px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin: 4px 0;
+        }
+
+        /* --- Tablet and Desktop --- */
+        @media (min-width: 600px) {
+            header {
+                padding: 50px 20px 40px;
+            }
+
+            header h2 {
+                font-size: 1.1rem;
+            }
+
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            body.lang-ti h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-container {
+                padding: 0 20px 40px;
+            }
+
+            .hero-frame {
+                max-width: 500px;
+                padding: 8px;
+            }
+
+            .message-section {
+                padding: 50px 24px;
+            }
+
+            .message-section p {
+                font-size: 1.1rem;
+            }
+
+            .signature {
+                font-size: 2rem;
+            }
+
+            .details-section {
+                padding: 50px 24px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .days-container {
+                flex-direction: row;
+                gap: 24px;
+            }
+
+            .day-column {
+                padding: 24px;
+            }
+
+            .video-section {
+                padding: 50px 24px;
+            }
+
+            .gallery-section {
+                padding: 50px 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            h1 {
+                font-size: 4rem;
+            }
+
+            body.lang-ti h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero-frame {
+                max-width: 600px;
+            }
+
+            .days-container {
+                gap: 40px;
+            }
+
+            .day-column {
+                padding: 30px;
+            }
+
+            .gallery-grid {
+                max-width: 900px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="lang-ti">
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn ti active" onclick="setLanguage('ti')">ትግ</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h2 data-i18n="weddingOf">መርዓ</h2>
+        <h1 data-i18n="names">ምስጋና & ናትናኤል</h1>
+        <h2 data-i18n="date">ጥሪ 10–11, 2026</h2>
+    </header>
+
+    <!-- Hero Image -->
+    <div class="hero-container">
+        <div class="hero-frame">
+            <img src="./images/wedding-photo-1.jpg" alt="Misgana & Natnael Wedding Photo">
+        </div>
+    </div>
+
+    <!-- Message -->
+    <section class="message-section">
+        <p data-i18n="thankYouMsg1">
+            ንዝኸበርኩም ስድራቤትን ኣዕሩኽትን፡ ንሓድነትና ብምኽባርኩም ካብ ልብና ነመስግነኩም። ኣብ ቤተክርስትያን First Presbyterian Church of Oakland
+            ንስነ-ስርዓት መርዓ ይኹን፡ ኣብ San Ramon Community Center ምሳና ብምስዓስኩም ይኹን፡ ወይ ኣብ መልሲ ሰንበት ባህልና ምሳና ብምኽባርኩም፡ ምህላውኩም ዓለም
+            ምሉእ ማለት እዩ ንዓና።
+        </p>
+        <p data-i18n="thankYouMsg2">
+            ነዚ ሓድሽ ምዕራፍ ሓቢርና ክንጅምር ከለና፡ ንፍቕርኹም፡ ደገፍኩምን ልግስናኹምን ኣዚና ነመስግን።
+        </p>
+        <div class="signature" data-i18n="signature">ብፍቕሪ፡ ምስጋና & ናትናኤል</div>
+    </section>
+
+    <!-- Event Details Section -->
+    <section class="details-section">
+        <h3 class="section-title" data-i18n="ourCelebration">በዓልና</h3>
+
+        <div class="days-container">
+            <!-- Saturday Column -->
+            <div class="day-column">
+                <h4 class="day-header" data-i18n="saturday">ቀዳም</h4>
+                <p class="day-date" data-i18n="satDate">ጥሪ 10, 2026</p>
+
+                <div class="event-item">
+                    <h5 class="event-name" data-i18n="ceremony">ስነ-ስርዓት መርዓ</h5>
+                    <p class="event-venue">First Presbyterian Church of Oakland</p>
+                    <p class="event-address">2619 Broadway, Oakland, CA 94612</p>
+                    <p class="event-time">9:30 AM</p>
+                </div>
+
+                <div class="event-item">
+                    <h5 class="event-name" data-i18n="photography">ስእሊ መርዓ</h5>
+                    <p class="event-venue">Oakland California Temple</p>
+                    <p class="event-address">4770 Lincoln Ave, Oakland, CA 94602</p>
+                    <p class="event-time">12:30 PM</p>
+                </div>
+
+                <div class="event-item">
+                    <h5 class="event-name" data-i18n="reception">ምሳሕ መርዓ</h5>
+                    <p class="event-venue">San Ramon Community Center</p>
+                    <p class="event-address">12501 Alcosta Blvd, San Ramon, CA 94583</p>
+                    <p class="event-time">3:00 PM</p>
+                </div>
+            </div>
+
+            <!-- Sunday Column -->
+            <div class="day-column">
+                <h4 class="day-header" data-i18n="sunday">ሰንበት</h4>
+                <p class="day-date" data-i18n="sunDate">ጥሪ 11, 2026</p>
+
+                <div class="event-item">
+                    <h5 class="event-name" data-i18n="melse">በዓል ድሕሪ መርዓ</h5>
+                    <p class="event-venue" data-i18n="melseVenue">መልሲ</p>
+                    <p class="event-address">2100 5th Avenue, Oakland, CA 94606</p>
+                    <p class="event-time">5:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <h3 class="section-title" data-i18n="filmHighlights">ቪድዮ</h3>
+
+        <div class="video-grid">
+            <!-- Video 1: Wedding Day -->
+            <div>
+                <div class="video-placeholder">
+                    <div class="placeholder-icon">▶</div>
+                    <p class="placeholder-title" data-i18n="videoCaption1">ስነ-ስርዓት መርዓን ምሳሕን</p>
+                    <p class="placeholder-text" data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+
+            <!-- Video 2: Traditional Melse -->
+            <div>
+                <div class="video-placeholder">
+                    <div class="placeholder-icon">▶</div>
+                    <p class="placeholder-title" data-i18n="videoCaption2">በዓል መልሲ</p>
+                    <p class="placeholder-text" data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="gallery-section">
+        <h3 class="section-title" data-i18n="capturedMoments">ዝተሓዙ ህሞታት</h3>
+        <p class="gallery-subtitle" data-i18n="gallerySubtitle">ካብ መርዓና ቁሩብ ምስልታት</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <div class="placeholder-icon-small">📷</div>
+                    <p data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <div class="placeholder-icon-small">📷</div>
+                    <p data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <div class="placeholder-icon-small">📷</div>
+                    <p data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <div class="placeholder-icon-small">📷</div>
+                    <p data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <div class="placeholder-icon-small">📷</div>
+                    <p data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <div class="placeholder-icon-small">📷</div>
+                    <p data-i18n="comingSoon">ኣብ ቀረባ እዋን</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-i18n="footerNames">ምስጋና ኢያሱ & ናትናኤል ኪዳነ</p>
+        <p data-i18n="footerEst">ጥሪ 10, 2026 · Oakland & San Ramon, California</p>
+    </footer>
+
+    <script>
+        // Translations object
+        const translations = {
+            en: {
+                weddingOf: "The Wedding Of",
+                names: "Misgana & Natnael",
+                date: "January 10–11, 2026",
+                thankYouMsg1: "To our dearest family and friends, thank you from the bottom of our hearts for celebrating our union. Whether you joined us for the ceremony at First Presbyterian Church of Oakland, danced with us at the San Ramon Community Center, or celebrated tradition with us at our Sunday Melse, your presence meant the world to us.",
+                thankYouMsg2: "We are so grateful for your love, support, and generosity as we begin this new chapter together.",
+                signature: "With Love, Misgana & Natnael",
+                ourCelebration: "Our Celebration",
+                saturday: "Saturday",
+                sunday: "Sunday",
+                satDate: "January 10, 2026",
+                sunDate: "January 11, 2026",
+                ceremony: "Wedding Ceremony",
+                photography: "Wedding Photography",
+                reception: "Wedding Reception",
+                melse: "Post-Wedding Celebration",
+                melseVenue: "Traditional Melse",
+                filmHighlights: "Film Highlights",
+                videoCaption1: "Wedding Ceremony & Reception",
+                videoCaption2: "Traditional Melse Celebration",
+                comingSoon: "Coming Soon",
+                photoComingSoon: "Coming Soon",
+                capturedMoments: "Captured Moments",
+                gallerySubtitle: "A glimpse into our wedding weekend",
+                footerNames: "Misgana Iyasu & Natnael Kidane",
+                footerEst: "Est. January 10, 2026 · Oakland & San Ramon, California"
+            },
+            ti: {
+                weddingOf: "መርዓ",
+                names: "ምስጋና & ናትናኤል",
+                date: "ጥሪ 10–11, 2026",
+                thankYouMsg1: "ንዝኸበርኩም ስድራቤትን ኣዕሩኽትን፡ ንሓድነትና ብምኽባርኩም ካብ ልብና ነመስግነኩም። ኣብ ቤተክርስትያን First Presbyterian Church of Oakland ንስነ-ስርዓት መርዓ ይኹን፡ ኣብ San Ramon Community Center ምሳና ብምስዓስኩም ይኹን፡ ወይ ኣብ መልሲ ሰንበት ባህልና ምሳና ብምኽባርኩም፡ ምህላውኩም ዓለም ምሉእ ማለት እዩ ንዓና።",
+                thankYouMsg2: "ነዚ ሓድሽ ምዕራፍ ሓቢርና ክንጅምር ከለና፡ ንፍቕርኹም፡ ደገፍኩምን ልግስናኹምን ኣዚና ነመስግን።",
+                signature: "ብፍቕሪ፡ ምስጋና & ናትናኤል",
+                ourCelebration: "በዓልና",
+                saturday: "ቀዳም",
+                sunday: "ሰንበት",
+                satDate: "ጥሪ 10, 2026",
+                sunDate: "ጥሪ 11, 2026",
+                ceremony: "ስነ-ስርዓት መርዓ",
+                photography: "ስእሊ መርዓ",
+                reception: "ምሳሕ መርዓ",
+                melse: "በዓል ድሕሪ መርዓ",
+                melseVenue: "መልሲ",
+                filmHighlights: "ቪድዮ",
+                videoCaption1: "ስነ-ስርዓት መርዓን ምሳሕን",
+                videoCaption2: "በዓል መልሲ",
+                comingSoon: "ኣብ ቀረባ እዋን",
+                photoComingSoon: "ኣብ ቀረባ እዋን",
+                capturedMoments: "ዝተሓዙ ህሞታት",
+                gallerySubtitle: "ካብ መርዓና ቁሩብ ምስልታት",
+                footerNames: "ምስጋና ኢያሱ & ናትናኤል ኪዳነ",
+                footerEst: "ጥሪ 10, 2026 · Oakland & San Ramon, California"
+            }
+        };
+
+        // Supported languages
+        const SUPPORTED_LANGUAGES = ['en', 'ti'];
+        const DEFAULT_LANGUAGE = 'ti';
+
+        /**
+         * Validates if the given language is supported
+         * @param {string} lang - Language code to validate
+         * @returns {boolean} True if language is supported
+         */
+        function isValidLanguage(lang) {
+            if (!lang || typeof lang !== 'string') {
+                console.error('Invalid language parameter: must be a non-empty string');
+                return false;
+            }
+
+            const isValid = SUPPORTED_LANGUAGES.includes(lang.toLowerCase());
+            if (!isValid) {
+                console.warn(`Unsupported language: ${lang}. Supported languages are: ${SUPPORTED_LANGUAGES.join(', ')}`);
+            }
+            return isValid;
+        }
+
+        /**
+         * Safely updates text content of translatable elements
+         * @param {string} lang - Language code
+         */
+        function updateTranslations(lang) {
+            try {
+                // Verify translations exist for the language
+                if (!translations[lang]) {
+                    throw new Error(`No translations found for language: ${lang}`);
+                }
+
+                const elements = document.querySelectorAll('[data-i18n]');
+
+                if (elements.length === 0) {
+                    console.warn('No translatable elements found on the page');
+                    return;
+                }
+
+                let updateCount = 0;
+                let errorCount = 0;
+
+                elements.forEach(element => {
+                    try {
+                        const key = element.getAttribute('data-i18n');
+
+                        if (!key) {
+                            console.warn('Element has data-i18n attribute but no key value', element);
+                            return;
+                        }
+
+                        if (!translations[lang][key]) {
+                            console.warn(`Missing translation for key "${key}" in language "${lang}"`);
+                            return;
+                        }
+
+                        element.textContent = translations[lang][key];
+                        updateCount++;
+                    } catch (err) {
+                        errorCount++;
+                        console.error('Error updating element:', err, element);
+                    }
+                });
+
+                console.log(`Updated ${updateCount} translations for language: ${lang}${errorCount > 0 ? ` (${errorCount} errors)` : ''}`);
+            } catch (err) {
+                console.error('Critical error in updateTranslations:', err);
+            }
+        }
+
+        /**
+         * Updates the active state of language toggle buttons
+         * @param {string} lang - Active language code
+         */
+        function updateLanguageButtons(lang) {
+            try {
+                const buttons = document.querySelectorAll('.lang-btn');
+
+                if (buttons.length === 0) {
+                    console.warn('No language toggle buttons found');
+                    return;
+                }
+
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+                const activeButton = document.querySelector(`.lang-btn.${lang}`);
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                } else {
+                    console.warn(`Language button not found for: ${lang}`);
+                }
+            } catch (err) {
+                console.error('Error updating language buttons:', err);
+            }
+        }
+
+        /**
+         * Safely saves language preference to localStorage
+         * @param {string} lang - Language code to save
+         */
+        function saveLanguagePreference(lang) {
+            try {
+                localStorage.setItem('preferredLanguage', lang);
+            } catch (err) {
+                // localStorage might not be available (e.g., in private browsing)
+                console.warn('Unable to save language preference:', err.message);
+            }
+        }
+
+        /**
+         * Safely retrieves language preference from localStorage
+         * @returns {string|null} Saved language code or null
+         */
+        function getSavedLanguage() {
+            try {
+                return localStorage.getItem('preferredLanguage');
+            } catch (err) {
+                console.warn('Unable to retrieve language preference:', err.message);
+                return null;
+            }
+        }
+
+        /**
+         * Sets the language for the entire page with comprehensive error handling
+         * @param {string} lang - Language code ('en' or 'ti')
+         */
+        function setLanguage(lang) {
+            try {
+                // Validate language parameter
+                if (!isValidLanguage(lang)) {
+                    console.error(`Invalid language: ${lang}. Falling back to ${DEFAULT_LANGUAGE}`);
+                    lang = DEFAULT_LANGUAGE;
+                }
+
+                // Update body class for language-specific styling
+                try {
+                    document.body.classList.remove('lang-en', 'lang-ti');
+                    document.body.classList.add(`lang-${lang}`);
+                } catch (err) {
+                    console.error('Error updating body classes:', err);
+                }
+
+                // Update html lang attribute for accessibility
+                try {
+                    const htmlElement = document.documentElement;
+                    if (htmlElement) {
+                        htmlElement.lang = lang === 'ti' ? 'ti' : 'en';
+                    } else {
+                        console.warn('HTML element not found');
+                    }
+                } catch (err) {
+                    console.error('Error updating html lang attribute:', err);
+                }
+
+                // Update all translatable elements
+                updateTranslations(lang);
+
+                // Update toggle buttons
+                updateLanguageButtons(lang);
+
+                // Save preference
+                saveLanguagePreference(lang);
+
+                console.log(`Language successfully set to: ${lang}`);
+            } catch (err) {
+                console.error('Critical error in setLanguage:', err);
+                // Attempt fallback to default language
+                if (lang !== DEFAULT_LANGUAGE) {
+                    console.log(`Attempting to fall back to default language: ${DEFAULT_LANGUAGE}`);
+                    try {
+                        setLanguage(DEFAULT_LANGUAGE);
+                    } catch (fallbackErr) {
+                        console.error('Failed to fall back to default language:', fallbackErr);
+                    }
+                }
+            }
+        }
+
+        /**
+         * Initialize language on page load
+         */
+        function initializeLanguage() {
+            try {
+                console.log('Initializing language settings...');
+
+                // Check for saved preference or use default
+                let savedLang = getSavedLanguage();
+
+                if (savedLang && isValidLanguage(savedLang)) {
+                    console.log(`Using saved language preference: ${savedLang}`);
+                } else {
+                    console.log(`No valid saved preference found, using default: ${DEFAULT_LANGUAGE}`);
+                    savedLang = DEFAULT_LANGUAGE;
+                }
+
+                setLanguage(savedLang);
+            } catch (err) {
+                console.error('Error during language initialization:', err);
+                // Ensure a default language is set even if initialization fails
+                try {
+                    setLanguage(DEFAULT_LANGUAGE);
+                } catch (fallbackErr) {
+                    console.error('Critical: Unable to initialize language:', fallbackErr);
+                }
+            }
+        }
+
+        // Initialize on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeLanguage);
+        } else {
+            // DOM is already ready
+            initializeLanguage();
+        }
+    </script>
+
+</body>
+
+</html>
